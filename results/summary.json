@@ -1,0 +1,35 @@
+{
+  "reading": {
+    "source": "presentation.pptx, slides 6–11",
+    "model": "Qwen2.5-1.5B Base",
+    "sft_examples": 3062,
+    "em_total": 256,
+    "free_generation": [
+      {"name":"SFT","exact":227,"char_f1_pct":94.93},
+      {"name":"DPO 1","lr":0.000001,"exact":229,"char_f1_pct":95.03,"gained":3,"lost":1},
+      {"name":"DPO 2","lr":0.000003,"exact":219,"char_f1_pct":93.82,"gained":9,"lost":17}
+    ],
+    "eos_intervention_total": 608,
+    "eos_intervention": [
+      {"lora":true,"trained_eos":true,"prefix":501,"stopped":606,"exact":480},
+      {"lora":true,"trained_eos":false,"prefix":523,"stopped":0,"exact":0},
+      {"lora":false,"trained_eos":true,"prefix":0,"stopped":85,"exact":0},
+      {"lora":false,"trained_eos":false,"prefix":0,"stopped":0,"exact":0}
+    ]
+  },
+  "places": {
+    "source": "Reconstructed from recorded experiment summaries and checkpoint outputs",
+    "model":"Qwen3-1.7B Q6_K",
+    "train_pairs":200,
+    "seen_pairs_in_eval":20,
+    "group_sizes":[10,10,10,10,12],
+    "groups":["seen_real","seen_constructed","new_real","new_constructed","cross_domain_constructed"],
+    "checkpoints":[
+      {"step":0,"loss":0.693147,"improved":0,"passes":[10,0,10,0,0],"loops":0},
+      {"step":5,"loss":0.625191,"improved":180,"passes":[10,0,10,0,0],"loops":0},
+      {"step":10,"loss":0.459475,"improved":195,"passes":[10,0,10,0,0],"loops":0},
+      {"step":20,"loss":0.160032,"improved":195,"passes":[10,0,10,0,0],"loops":0},
+      {"step":50,"loss":0.050656,"improved":197,"passes":[8,1,9,1,0],"loops":16}
+    ]
+  }
+}
